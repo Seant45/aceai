@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h2>Evaluation</h2>
+
+<div class="chat-container">
+    {% if question %}
+    <div class="chat-bubble system">
+        <strong>Question:</strong><br>
+        {{ question }}
+    </div>
+    {% endif %}
+
+    {% if answer %}
+    <div class="chat-bubble user">
+        <strong>Your answer:</strong><br>
+        {{ answer }}
+    </div>
+    {% endif %}
+</div>
+
+<div class="feedback-box">
+    {{ feedback }}
+</div>
+
+<div class="button-row">
+    <!-- New question (same role) -->
+    <form id="new-question-form" action="{{ url_for('question') }}" method="POST" class="inline-form">
+        <input type="hidden" name="role" value="{{ session.get('current_role', 'swe') }}">
+        <button type="submit">New Question</button>
+    </form>
+
+    <a href="{{ url_for('dashboard') }}" class="button-link success">
+        View Dashboard
+    </a>
+
+    <a href="{{ url_for('home') }}" class="button-link secondary">
+        Back Home
+    </a>
+</div>
+{% endblock %}

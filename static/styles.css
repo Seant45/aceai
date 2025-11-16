@@ -1,0 +1,290 @@
+/* ----------------------------- */
+/*        GLOBAL SETTINGS        */
+/* ----------------------------- */
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+
+body {
+    background: linear-gradient(135deg, #eef1f8, #f7f9fc);
+    font-family: 'Inter', sans-serif;
+    margin: 0;
+    padding: 0;
+    color: #1b1b1f;
+}
+
+/* ----------------------------- */
+/*           NAVBAR              */
+/* ----------------------------- */
+
+.navbar {
+    background: linear-gradient(90deg, #4f46e5, #6366f1);
+    color: white;
+    padding: 18px 20px;
+    text-align: center;
+    font-size: 22px;
+    font-weight: 600;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.15);
+    letter-spacing: 0.4px;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 12px;
+}
+
+.theme-toggle-btn {
+    background: rgba(255,255,255,0.18);
+    border-radius: 999px;
+    border: none;
+    padding: 6px 10px;
+    cursor: pointer;
+    font-size: 16px;
+    color: #fff;
+}
+
+.theme-toggle-btn:hover {
+    background: rgba(255,255,255,0.3);
+}
+
+/* ----------------------------- */
+/*           MAIN CARD           */
+/* ----------------------------- */
+
+.container {
+    width: 90%;
+    max-width: 680px;
+    margin: 50px auto;
+    padding: 35px;
+    background: rgba(255, 255, 255, 0.75);
+    border-radius: 18px;
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid rgba(255, 255, 255, 0.35);
+    box-shadow: 0 8px 25px rgba(0,0,0,0.12);
+}
+
+/* ----------------------------- */
+/*         TITLES & TEXT         */
+/* ----------------------------- */
+
+h1, h2, h3 {
+    font-weight: 700;
+    margin-bottom: 20px;
+}
+
+p {
+    line-height: 1.55;
+    font-size: 16px;
+}
+
+/* ----------------------------- */
+/*            INPUTS             */
+/* ----------------------------- */
+
+select, textarea {
+    width: 100%;
+    padding: 14px;
+    margin: 12px 0 24px;
+    border-radius: 12px;
+    border: 1px solid #d9dce3;
+    font-size: 16px;
+    transition: 0.2s ease-in-out;
+    background: #ffffff;
+}
+
+select:focus,
+textarea:focus {
+    border-color: #6366f1;
+    outline: none;
+    box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.25);
+}
+
+textarea {
+    resize: vertical;
+    min-height: 120px;
+}
+
+/* ----------------------------- */
+/*            BUTTONS            */
+/* ----------------------------- */
+
+button, .button-link {
+    background: linear-gradient(90deg, #4f46e5, #6366f1);
+    color: white !important;
+    padding: 14px 22px;
+    border: none;
+    border-radius: 12px;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    display: inline-block;
+    text-decoration: none;
+    transition: 0.18s ease;
+    letter-spacing: 0.3px;
+}
+
+button:hover, .button-link:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 18px rgba(99, 102, 241, 0.35);
+}
+
+.button-link.secondary {
+    background: #6b7280;
+}
+
+.button-link.success {
+    background: linear-gradient(90deg, #059669, #22c55e);
+}
+
+.inline-form {
+    display: inline-block;
+    margin-right: 10px;
+}
+
+.button-row {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-top: 10px;
+}
+
+/* ----------------------------- */
+/*         FEEDBACK BOX          */
+/* ----------------------------- */
+
+.feedback-box {
+    background: rgba(238, 242, 255, 0.92);
+    padding: 20px;
+    border-radius: 14px;
+    margin-bottom: 20px;
+    border-left: 5px solid #4f46e5;
+
+    white-space: pre-wrap;
+    overflow-wrap: break-word;
+    word-break: break-word;
+
+    max-height: 350px;
+    overflow-y: auto;
+
+    line-height: 1.55;
+    font-size: 16px;
+}
+
+.feedback-box::-webkit-scrollbar {
+    width: 6px;
+}
+
+.feedback-box::-webkit-scrollbar-thumb {
+    background: #9aa0ff;
+    border-radius: 6px;
+}
+
+.feedback-box::-webkit-scrollbar-track {
+    background: #e3e7ff;
+}
+
+/* ----------------------------- */
+/*        CHAT STYLE LAYOUT      */
+/* ----------------------------- */
+
+.chat-container {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-bottom: 20px;
+}
+
+.chat-bubble {
+    padding: 10px 14px;
+    border-radius: 14px;
+    max-width: 90%;
+    line-height: 1.5;
+    font-size: 15px;
+}
+
+.chat-bubble.system {
+    background: #eef2ff;
+    align-self: flex-start;
+}
+
+.chat-bubble.user {
+    background: #4f46e5;
+    color: #ffffff;
+    align-self: flex-end;
+}
+
+/* ----------------------------- */
+/*            SPINNER            */
+/* ----------------------------- */
+
+.spinner {
+    display: inline-block;
+    width: 16px;
+    height: 16px;
+    border: 2px solid rgba(255,255,255,0.6);
+    border-top-color: #ffffff;
+    border-radius: 50%;
+    animation: spin 0.7s linear infinite;
+    margin-right: 8px;
+    vertical-align: middle;
+}
+
+@keyframes spin {
+    to { transform: rotate(360deg); }
+}
+
+/* ----------------------------- */
+/*            FOOTER             */
+/* ----------------------------- */
+
+.footer {
+    margin-top: 30px;
+    text-align: center;
+    font-size: 14px;
+    color: #555;
+    padding-bottom: 20px;
+}
+
+/* ----------------------------- */
+/*           DARK MODE           */
+/* ----------------------------- */
+
+body.dark-mode {
+    background: radial-gradient(circle at top, #111827, #020617);
+    color: #e5e7eb;
+}
+
+body.dark-mode .container {
+    background: rgba(15, 23, 42, 0.94);
+    border-color: rgba(148, 163, 184, 0.4);
+    box-shadow: 0 8px 40px rgba(0,0,0,0.7);
+}
+
+body.dark-mode .navbar {
+    background: linear-gradient(90deg, #020617, #111827);
+    box-shadow: 0 4px 30px rgba(0,0,0,0.9);
+}
+
+body.dark-mode select,
+body.dark-mode textarea {
+    background: #020617;
+    color: #e5e7eb;
+    border-color: #475569;
+}
+
+body.dark-mode .feedback-box {
+    background: rgba(30, 64, 175, 0.25);
+    border-left-color: #6366f1;
+}
+
+body.dark-mode .chat-bubble.system {
+    background: rgba(248, 250, 252, 0.08);
+}
+
+body.dark-mode .chat-bubble.user {
+    background: #4f46e5;
+}
+
+body.dark-mode .footer {
+    color: #9ca3af;
+}

@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h2>Interview Question</h2>
+
+<div class="chat-container">
+    <div class="chat-bubble system">
+        {{ question }}
+    </div>
+</div>
+
+<form action="{{ url_for('feedback') }}" method="POST" class="with-loader">
+    <textarea name="answer" placeholder="Answer like you're in a real interview..." required></textarea>
+    <button type="submit">Submit Answer</button>
+</form>
+{% endblock %}

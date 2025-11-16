@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AceAI — Interview Trainer</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}?v=3">
+</head>
+
+<body>
+    <!-- Navbar -->
+    <div class="navbar">
+        <span>AceAI — Interview Trainer</span>
+        <button id="theme-toggle" class="theme-toggle-btn">🌙</button>
+    </div>
+
+    <!-- Main container -->
+    <div class="container">
+        {% block content %}{% endblock %}
+    </div>
+
+    <!-- Footer -->
+    <div class="footer">
+        © 2025 AceAI • Built By Sean Toledo
+    </div>
+
+    <!-- Dark mode + loader -->
+    <script>
+    document.addEventListener('DOMContentLoaded', function () {
+        const body = document.body;
+        const toggle = document.getElementById('theme-toggle');
+        const saved = localStorage.getItem('aceai-theme');
+
+        if (saved === 'dark') {
+            body.classList.add('dark-mode');
+            if (toggle) toggle.textContent = '☀️';
+        }
+
+        if (toggle) {
+            toggle.addEventListener('click', function () {
+                const isDark = body.classList.toggle('dark-mode');
+                toggle.textContent = isDark ? '☀️' : '🌙';
+                localStorage.setItem('aceai-theme', isDark ? 'dark' : 'light');
+            });
+        }
+
+        // Loading spinner on forms
+        document.querySelectorAll('form.with-loader').forEach(form => {
+            form.addEventListener('submit', () => {
+                const btn = form.querySelector('button[type="submit"]');
+                if (!btn || btn.disabled) return;
+                btn.disabled = true;
+                btn.dataset.originalText = btn.textContent;
+                btn.innerHTML = '<span class="spinner"></span> Thinking...';
+            });
+        });
+    });
+    </script>
+</body>
+</html>

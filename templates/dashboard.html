@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h2>Your Interview Dashboard</h2>
+
+{% if total %}
+    <p>Questions answered: <strong>{{ total }}</strong></p>
+    <p>Average score: <strong>{{ avg }}/10</strong></p>
+    <p>Best score: <strong>{{ best }}/10</strong></p>
+
+    <h3>Most recent session</h3>
+    <div class="feedback-box">
+        {% if last_role %}
+            <p><strong>Role:</strong> {{ last_role }}</p>
+        {% endif %}
+        {% if last_question %}
+            <p><strong>Question:</strong> {{ last_question }}</p>
+        {% endif %}
+        {% if last_answer %}
+            <p><strong>Your answer:</strong> {{ last_answer }}</p>
+        {% endif %}
+        {% if last_feedback %}
+            <p><strong>Feedback:</strong><br>{{ last_feedback }}</p>
+        {% endif %}
+    </div>
+
+    <h3>Score history</h3>
+    <ul>
+        {% for s in scores %}
+            <li>Question {{ loop.index }}: {{ s }}/10</li>
+        {% endfor %}
+    </ul>
+{% else %}
+    <p>No data yet. Answer a question to see your stats.</p>
+{% endif %}
+
+<a href="{{ url_for('home') }}" class="button-link">Back to Home</a>
+{% endblock %}

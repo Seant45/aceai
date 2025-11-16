@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h1>InterView+</h1>
+<p>Select a role:</p>
+
+<form action="{{ url_for('question') }}" method="POST" class="with-loader">
+    <select name="role" required>
+        {% for key, name in roles.items() %}
+            <option value="{{ key }}">{{ name }}</option>
+        {% endfor %}
+    </select>
+
+    <button type="submit">Start</button>
+</form>
+
+{% if session.get('scores') %}
+    <a href="{{ url_for('dashboard') }}" class="button-link" style="margin-top: 10px;">
+        View your dashboard
+    </a>
+{% endif %}
+{% endblock %}
